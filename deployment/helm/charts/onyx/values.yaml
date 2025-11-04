@@ -10,6 +10,23 @@ global:
 
 postgresql:
   enabled: true
+  # Tolerations for PostgreSQL operator and pods
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   cluster:
     instances: 1
     storage:
@@ -46,6 +63,23 @@ vespa:
   securityContext:
     privileged: true
     runAsUser: 0
+  # Tolerations for Vespa pods
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   resources:
     # The Vespa Helm chart specifies default resources, which are quite modest. We override
     # them here to increase chances of the chart running successfully. If you plan to index at
@@ -190,6 +224,23 @@ nginx:
     connect: 300  # Time to establish connection with upstream server
     send: 300     # Time to send request to upstream server
     read: 300     # Time to read response from upstream server
+  # Tolerations for nginx controller and admission webhooks
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   controller:
     containerPort:
       http: 1024
@@ -223,6 +274,25 @@ nginx:
         http: 80
       targetPorts:
         http: http
+  # Admission webhooks configuration
+  admissionWebhooks:
+    # Tolerations for nginx admission webhook pods
+    tolerations:
+      # Tolerate spot/preemptible nodes
+      - key: "node"
+        operator: "Equal"
+        value: "spot"
+        effect: "NoSchedule"
+      # Tolerate system nodes
+      - key: "node"
+        operator: "Equal"
+        value: "system"
+        effect: "NoSchedule"
+      # Tolerate GKE managed component nodes
+      - key: "components.gke.io/gke-managed-components"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
 
 webserver:
   replicaCount: 1
@@ -933,6 +1003,23 @@ celery_worker_docfetching:
 
 redis:
   enabled: true
+  # Tolerations for Redis operator and pods
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   redisStandalone:
     image: quay.io/opstree/redis
     tag: v7.0.15
@@ -971,6 +1058,23 @@ minio:
   existingSecret: onyx-objectstorage
   buckets:
     - name: onyx-file-store-bucket
+  # Tolerations for MinIO pods
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   persistence:
     enabled: true
     size: 30Gi
