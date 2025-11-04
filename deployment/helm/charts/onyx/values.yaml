@@ -103,6 +103,22 @@ inferenceCapability:
     privileged: true
     runAsUser: 0
   nodeSelector: {}
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
 indexCapability:
   service:
@@ -137,6 +153,22 @@ indexCapability:
     privileged: true
     runAsUser: 0
   nodeSelector: {}
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 config:
   envConfigMapName: env-configmap
 
@@ -267,7 +299,22 @@ webserver:
   #   readOnly: true
 
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 api:
@@ -348,7 +395,22 @@ api:
   #   readOnly: true
 
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
 
 ######################################################################
@@ -404,7 +466,22 @@ celery_beat:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 celery_worker_heavy:
@@ -439,7 +516,22 @@ celery_worker_heavy:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 celery_worker_docprocessing:
@@ -474,7 +566,22 @@ celery_worker_docprocessing:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 celery_worker_light:
@@ -509,7 +616,22 @@ celery_worker_light:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 celery_worker_monitoring:
@@ -544,7 +666,22 @@ celery_worker_monitoring:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 celery_worker_primary:
@@ -579,7 +716,22 @@ celery_worker_primary:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 celery_worker_user_files_indexing:
@@ -614,7 +766,22 @@ celery_worker_user_files_indexing:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 celery_worker_user_file_processing:
@@ -649,7 +816,22 @@ celery_worker_user_file_processing:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 slackbot:
@@ -676,6 +858,22 @@ slackbot:
       cpu: "1000m"
       memory: "2000Mi"
   nodeSelector: {}
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
 celery_worker_docfetching:
   replicaCount: 1
@@ -709,7 +907,22 @@ celery_worker_docfetching:
   volumes: []  # Additional volumes on the output Deployment definition.
   volumeMounts: []  # Additional volumeMounts on the output Deployment definition.
   nodeSelector: {}
-  tolerations: []
+  tolerations:
+    # Tolerate spot/preemptible nodes
+    - key: "node"
+      operator: "Equal"
+      value: "spot"
+      effect: "NoSchedule"
+    # Tolerate system nodes
+    - key: "node"
+      operator: "Equal"
+      value: "system"
+      effect: "NoSchedule"
+    # Tolerate GKE managed component nodes
+    - key: "components.gke.io/gke-managed-components"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
   affinity: {}
 
 ######################################################################
